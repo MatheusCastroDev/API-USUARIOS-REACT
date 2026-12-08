@@ -1,0 +1,164 @@
+/* ===== Paleta: preto e azul ===== */
+:root {
+  --preto: #000000;
+  --superficie: #0a0f1c;
+  --superficie-2: #101a33;
+  --borda: #1d2f5c;
+  --azul: #2f6bff;
+  --azul-claro: #6f9bff;
+  --texto: #eaf1ff;
+  --texto-suave: #9db2e0;
+  --perigo: #ff5a6a;
+}
+
+body {
+  background-color: var(--preto);
+  margin: 0;
+  background-image:
+    radial-gradient(circle at 80% 0%, rgba(47, 107, 255, 0.35), transparent 50%),
+    linear-gradient(160deg, #000000 0%, #050b1f 45%, #0a2a7a 100%);
+  background-attachment: fixed; /* o gradiente não se repete ao rolar a página */
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: clamp(32px, 8vw, 100px) 16px 40px;
+  box-sizing: border-box;
+  min-height: 100vh;
+}
+
+h1 {
+  color: var(--texto);
+  font-size: clamp(22px, 5vw, 32px);
+  text-align: center;
+  margin: 0;
+}
+
+/* ===== Formulário ===== */
+#formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: clamp(20px, 5vw, 30px);
+  border-radius: 10px;
+  background-color: var(--superficie);
+  border: 1px solid var(--borda);
+  width: min(100%, 400px);
+  box-sizing: border-box;
+  margin-bottom: 20px;
+
+  & button {
+    border-radius: 30px;
+    background-color: var(--azul);
+    color: #fff;
+    height: 44px;
+    border: none;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+
+  & button:hover {
+    background-color: var(--azul-claro);
+  }
+
+  & input {
+    border: 1px solid var(--borda);
+    border-radius: 30px;
+    height: 44px;
+    background-color: var(--superficie-2);
+    color: var(--texto);
+    font-size: 16px; /* 16px evita o zoom automático no iPhone */
+    padding: 0 14px;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+  }
+
+  & input::placeholder {
+    color: var(--texto-suave);
+  }
+
+  & input:focus {
+    border-color: var(--azul);
+  }
+}
+
+/* ===== Cards de usuários ===== */
+.card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--superficie);
+  border: 1px solid var(--borda);
+  margin: 10px 0;
+  padding: 12px 14px;
+  width: min(100%, 400px);
+  box-sizing: border-box;
+  border-radius: 10px;
+
+  & p {
+    color: var(--texto);
+    font-weight: bold;
+    margin: 4px 0;
+    overflow-wrap: anywhere; /* e-mails longos não estouram o card */
+  }
+
+  & span {
+    font-weight: normal;
+    color: var(--azul-claro);
+    margin-left: 10px;
+  }
+
+  & button {
+    flex-shrink: 0;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+  }
+
+  & button:hover {
+    opacity: 0.6;
+  }
+}
+
+.btn-excluir {
+  color: var(--perigo);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* ===== Acessibilidade: foco visível no teclado ===== */
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--azul-claro);
+  outline-offset: 2px;
+}
+
+/* ===== Telas pequenas (celulares) ===== */
+@media (max-width: 480px) {
+  .card {
+    padding: 10px;
+  }
+
+  .card span {
+    display: block;
+    margin-left: 0;
+  }
+}
+
+/* ===== Telas grandes (desktop largo) ===== */
+@media (min-width: 1024px) {
+  #formulario,
+  .card {
+    width: 460px;
+    max-width: 460px;
+  }
+}
